@@ -1,8 +1,8 @@
 import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
-import app from './server/app';
-import { initializeSeedData } from './server/dataStore';
+import app from './server/app.js';
+import { initializeSeedData } from './server/dataStore.js';
 
 async function startServer() {
   await initializeSeedData();

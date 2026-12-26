@@ -1,8 +1,8 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { readJsonFile, writeJsonFile } from '../dataStore';
-import { requireAdminAuth, AuthenticatedRequest } from '../middleware/auth.middleware';
+import { readJsonFile, writeJsonFile } from '../dataStore.js';
+import { requireAdminAuth, AuthenticatedRequest } from '../middleware/auth.middleware.js';
 
 const router = Router();
 
@@ -41,7 +41,7 @@ router.post('/login', async (req: Request, res: Response) => {
   // Generate JWT Token
   const token = jwt.sign(
     { username: adminData.username },
-    adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower',
+    process.env.JWT_SECRET || adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower',
     { expiresIn: '24h' }
   );
 
@@ -97,7 +97,7 @@ router.post('/change-password', requireAdminAuth, async (req: AuthenticatedReque
 
   // Hash new password
   const newHash = await bcrypt.hash(newPassword, 10);
-  const jwtSecret = adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower';
+  const jwtSecret = process.env.JWT_SECRET || adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower';
 
   const updatedAdminData: AdminJson = {
     username: adminData.username,

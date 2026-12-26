@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { readJsonFile } from '../dataStore';
+import { readJsonFile } from '../dataStore.js';
 
 export interface AuthenticatedRequest extends Request {
   user?: { username: string };
@@ -20,7 +20,7 @@ export function requireAdminAuth(req: AuthenticatedRequest, res: Response, next:
   });
 
   try {
-    const decoded = jwt.verify(token, adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower') as { username: string };
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower') as { username: string };
     req.user = decoded;
     next();
   } catch (error) {

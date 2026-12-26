@@ -1,9 +1,9 @@
 import { Router, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { readJsonFile, writeJsonFile } from '../dataStore';
-import { requireAdminAuth, AuthenticatedRequest } from '../middleware/auth.middleware';
-import { Teacher, Program, AdmissionInfo, AboutInfo, ContactInfo, NotificationItem, GalleryItem, CollegeSettings, CarouselSlide } from '../../src/types';
+import { readJsonFile, writeJsonFile } from '../dataStore.js';
+import { requireAdminAuth, AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import { Teacher, Program, AdmissionInfo, AboutInfo, ContactInfo, NotificationItem, GalleryItem, CollegeSettings, CarouselSlide } from '../../src/types.js';
 
 interface AdminJson {
   username: string;
@@ -50,7 +50,7 @@ router.post('/change-password', async (req: AuthenticatedRequest, res: Response)
 
   // Hash new password
   const newHash = await bcrypt.hash(newPassword, 10);
-  const jwtSecret = adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower';
+  const jwtSecret = process.env.JWT_SECRET || adminData.jwtSecret || 'jcs_mayar_secret_token_key_2026_dir_lower';
 
   const updatedAdminData: AdminJson = {
     username: adminData.username,

@@ -1,9 +1,9 @@
 import express from 'express';
 import cors from 'cors';
-import { ensureDataLoaded, flushDataWrites, initializeSeedData, storageMode } from './dataStore';
-import authRoutes from './routes/auth.routes';
-import publicRoutes from './routes/public.routes';
-import adminRoutes from './routes/admin.routes';
+import { ensureDataLoaded, flushDataWrites, initializeSeedData, storageMode } from './dataStore.js';
+import authRoutes from './routes/auth.routes.js';
+import publicRoutes from './routes/public.routes.js';
+import adminRoutes from './routes/admin.routes.js';
 
 const app = express();
 app.use(cors());
