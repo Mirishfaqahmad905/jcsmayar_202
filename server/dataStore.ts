@@ -38,11 +38,10 @@ export function readJsonFile<T>(filename: string, defaultValue: T): T {
   if (cache.has(filename)) {
     const cached: any = cache.get(filename);
     const seedData: any = bundled(filename);
-    // Seed empty backend collections (faculty, gallery, college posts) from bundled data and persist them to Blob.
     if (Array.isArray(cached) && cached.length === 0 && Array.isArray(seedData) && seedData.length > 0) { writeJsonFile(filename, seedData); return clone(seedData as T); }
-    // Correct programs to the three offered streams; drop the legacy FA/Humanities entry.
     if (filename === 'programs.json' && Array.isArray(cached) && Array.isArray(seedData) && cached.some((p: any) => p?.id === 'prog-004' || /humanities/i.test(String(p?.name || '')))) { writeJsonFile(filename, seedData); return clone(seedData as T); }
-    if (filename === 'college.json' && cached && typeof cached === 'object' && cached.principalName !== 'Syed Jamal') { const fixed = { ...cached, principalName: 'Syed Jamal', principalTitle: 'Director / Principal', stats: { ...(cached.stats || {}), programs: '3' } }; writeJsonFile(filename, fixed); return clone(fixed as T); }
+    if (filename === 'notifications.json' && Array.isArray(cached) && Array.isArray(seedData) && cached.some((n: any) => !n?.message)) { writeJsonFile(filename, seedData); return clone(seedData as T); }
+    if (filename === 'college.json' && cached && typeof cached === 'object' && (cached.principalName !== 'Syed Jamal' || !cached.stats?.students)) { const fixed = { ...cached, principalName: 'Syed Jamal', principalTitle: 'Director / Principal', stats: { students: '1200+', faculty: '45+', years: '14+', ...(cached.stats || {}), programs: '3' } }; writeJsonFile(filename, fixed); return clone(fixed as T); }
     return clone(cached as T);
   }
   const seed = bundled(filename);
