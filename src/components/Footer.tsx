@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onAdminClick, cont
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                F.A Humanities
+                Admissions Open
               </li>
             </ul>
           </div>

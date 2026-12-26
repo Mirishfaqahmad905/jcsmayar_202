@@ -68,7 +68,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h1>
 
             <p className="text-blue-100 text-base sm:text-lg opacity-90 leading-relaxed max-w-2xl">
-              {about?.introduction || 'Jamal College of Sciences, Mayar provides world-class education in F.Sc Pre-Medical, Pre-Engineering, ICS Computer Science, and F.A Humanities under expert faculty.'}
+              {about?.introduction || 'Jamal College of Sciences, Mayar provides world-class education in F.Sc Pre-Medical, Pre-Engineering, ICS Computer Science under expert faculty.'}
             </p>
 
             {/* CTA Buttons */}
