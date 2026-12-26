@@ -5,6 +5,8 @@
     "description": "Designed for students aspiring to pursue MBBS, BDS, Pharmacy, Biotechnology, and Allied Health Sciences.",
     "eligibility": "Matriculation with Science (Minimum 60% Marks)",
     "duration": "2 Years (Part-I & Part-II)",
+    "subjects": ["Biology", "Chemistry", "Physics", "English", "Urdu", "Islamiyat / Pakistan Studies"],
+    "imageUrl": "https://graph.facebook.com/JCSmayar/picture?type=large",
     "status": "active"
   },
   {
@@ -13,6 +15,8 @@
     "description": "Comprehensive preparation for engineering disciplines including Electrical, Civil, Mechanical, and Software Engineering.",
     "eligibility": "Matriculation with Science (Minimum 60% Marks)",
     "duration": "2 Years (Part-I & Part-II)",
+    "subjects": ["Mathematics", "Physics", "Chemistry", "English", "Urdu", "Islamiyat / Pakistan Studies"],
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUq1VMnXa7Dy3yhfa4YLcULhEzdXO_RmXVy-JZl6hMpw&s",
     "status": "active"
   },
   {
@@ -21,14 +25,8 @@
     "description": "Focuses on Computer Science, Physics/Statistics, and Mathematics for future tech leaders and software engineers.",
     "eligibility": "Matriculation with Science or Computer Science (Minimum 50% Marks)",
     "duration": "2 Years (Part-I & Part-II)",
-    "status": "active"
-  },
-  {
-    "id": "prog-004",
-    "name": "Humanities & Arts (F.A)",
-    "description": "A versatile program covering Islamic Studies, Civics, Economics, and English Literature.",
-    "eligibility": "Matriculation (Arts or Science)",
-    "duration": "2 Years (Part-I & Part-II)",
+    "subjects": ["Computer Science", "Mathematics", "Physics / Statistics", "English", "Urdu", "Islamiyat / Pakistan Studies"],
+    "imageUrl": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/473065997_620104253698589_2834928045537516774_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx960x720&ctp=s960x720&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=86c6b0&_nc_ohc=SCpULyjLIAAQ7kNvwHC5HJX&_nc_oc=AdoOZm7EYcgQ_8mBusRoIx13g9sjRThWe9X4GgvQstrWDC0FIL15ISSh1kd7fHqTuImfCuQOYkk4kxSQk8qL9DS5&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=6Ek6BzZvrINydwOMwSC0BQ&_nc_ss=7b389&oh=00_AQXRjof_idTiGpxv9lCvvWVtGyUMgj5-fc5XwhxMq2F7kA&oe=6B359BC1",
     "status": "active"
   }
 ]
